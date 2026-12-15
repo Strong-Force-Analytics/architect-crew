@@ -1,6 +1,6 @@
 # architect-crew
 
-A Claude Code plugin that makes long sessions cheaper. Your main session on Opus keeps the
+A Claude Code plugin that makes big reading jobs cheaper. Your main session on Opus keeps the
 thinking: planning, decisions and review. Reading, running and simple edits go to cheaper
 helper models that send back only what matters.
 
@@ -22,12 +22,31 @@ a session's budget. The helpers read a lot and hand back a little.
 
 ## Measured results
 
+### The whole session, with and without the plugin
+
+We ran the same read-only jobs in Claude Code with and without architect-crew 0.4.0, and counted
+everything: the main session and the helpers.
+
+| Job | Without | With | Difference | Right answers |
+|---|---|---|---|---|
+| Large: find the mistakes in two long docs by checking them against the code | $1.72 | $1.06 | 39% less | 19 of 20 without, 20 of 20 with |
+| Medium: list every setting and API call in 42 code files | $0.81 | $0.60 | 26% less | all 31 settings in every run |
+| Tiny: one small question | $0.12 | $0.17 | 5 cents more | right in every run |
+
+Average of two runs each, December 2026, one JavaScript repo, Opus 5.5 with Haiku 5.5 helpers, at
+public list prices. We planted 10 mistakes in the docs for the large job, so 20 over two runs. It's
+a small test: we haven't measured writing code, running tests or long sessions yet.
+
+### The helpers' work on its own
+
 <p align="center">
   <img src="docs/img/results.png" alt="Measured results: 68% less session budget (649 vs 2,050 Opus-equivalent units), 18 times less text sent back to the main session, 84% of sessions used the crew; Haiku ran 79.5% of 1,515 helper tasks, Sonnet 19%, Opus 1.5%" width="820">
 </p>
 
-From 1,515 helper tasks across 167 sessions in two projects. Budget is counted in
-Opus-equivalent units from public list prices, not dollars.
+From 1,515 helper tasks across 167 sessions in two projects, August 2026. The 68% compares the
+helpers' work with what the same work would have used on Opus. It isn't a before-and-after test of
+whole sessions; the table above is. Budget is counted in Opus-equivalent units from public list
+prices, not dollars.
 
 ## Install
 
@@ -59,6 +78,24 @@ A few tips:
   bug" stays with the main session.
 - **Ask scout a specific question**, and say what you want back.
 - **Check the diff, not the summary.** A helper can miss its own mistakes.
+
+## Compared with other ways
+
+Sending work to a cheaper model is often called model routing, and architect-crew isn't the only
+way to do it in Claude Code.
+
+| Option | What it does well | Pick architect-crew instead when |
+|---|---|---|
+| Claude Code on its own | Nothing to install. You can write your own subagent and set it to Haiku, and `opusplan` plans on Opus and codes on Sonnet | You want the helpers and the rules for using them ready-made. The main built-in subagents follow your session's model |
+| [frugal](https://github.com/ThomasLangbroek/frugal) | Goes further: steps up to a stronger model when a check fails, blocks costly subagents by default, warns at a budget you set, and reports your costs | You want something small to read and trust: four helpers, one page of rules, and nothing that blocks your session |
+| [claude-model-router](https://github.com/Manuele-T/claude-model-router) | Picks one of three ways to run each task, and publishes its test runs. Its checker shows which model did the work in your own sessions | You want helpers for edits, commands and review too, not one choice per task |
+| [Navigator](https://github.com/qf-studio/navigator) | Saves space a different way: it sets up a docs folder in each project and loads those docs only when they're needed | Your sessions fill up with big files and long command output, rather than docs |
+
+Small jobs may not need any of these: handing work over has a cost of its own.
+
+<sub>From each project's README and code, read on 2026-12-13. We ran frugal and Navigator once each,
+and only read claude-model-router. Something out of date?
+[Open an issue](https://github.com/Strong-Force-Analytics/architect-crew/issues).</sub>
 
 ## Update or remove
 

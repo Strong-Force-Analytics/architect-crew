@@ -1,6 +1,6 @@
 # architect-crew
 
-A Claude Code plugin that makes long sessions cheaper. Your main session on Opus keeps the
+A Claude Code plugin that makes big reading jobs cheaper. Your main session on Opus keeps the
 thinking: planning, decisions and review. Reading, running and simple edits go to cheaper
 helper models that send back only what matters.
 
@@ -22,12 +22,31 @@ a session's budget. The helpers read a lot and hand back a little.
 
 ## Measured results
 
+### The whole session, with and without the plugin
+
+We ran the same read-only jobs in Claude Code with and without architect-crew 0.4.0, and counted
+everything: the main session and the helpers.
+
+| Job | Without | With | Difference | Right answers |
+|---|---|---|---|---|
+| Large: find the mistakes in two long docs by checking them against the code | $1.72 | $1.06 | 39% less | 19 of 20 without, 20 of 20 with |
+| Medium: list every setting and API call in 42 code files | $0.81 | $0.60 | 26% less | all 31 settings in every run |
+| Tiny: one small question | $0.12 | $0.17 | 5 cents more | right in every run |
+
+Average of two runs each, December 2026, one JavaScript repo, Opus 5.5 with Haiku 5.5 helpers, at
+public list prices. We planted 10 mistakes in the docs for the large job, so 20 over two runs. It's
+a small test: we haven't measured writing code, running tests or long sessions yet.
+
+### The helpers' work on its own
+
 <p align="center">
   <img src="docs/img/results.png" alt="Measured results: 68% less session budget (649 vs 2,050 Opus-equivalent units), 18 times less text sent back to the main session, 84% of sessions used the crew; Haiku ran 79.5% of 1,515 helper tasks, Sonnet 19%, Opus 1.5%" width="820">
 </p>
 
-From 1,515 helper tasks across 167 sessions in two projects. Budget is counted in
-Opus-equivalent units from public list prices, not dollars.
+From 1,515 helper tasks across 167 sessions in two projects, August 2026. The 68% compares the
+helpers' work with what the same work would have used on Opus. It isn't a before-and-after test of
+whole sessions; the table above is. Budget is counted in Opus-equivalent units from public list
+prices, not dollars.
 
 ## Install
 

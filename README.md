@@ -89,11 +89,12 @@ way to do it in Claude Code.
 | Claude Code on its own | Nothing to install. You can write your own subagent and set it to Haiku, and `opusplan` plans on Opus and codes on Sonnet | You want the helpers and the rules for using them ready-made. The main built-in subagents follow your session's model |
 | [frugal](https://github.com/ThomasLangbroek/frugal) | Goes further: steps up to a stronger model when a check fails, blocks costly subagents by default, warns at a budget you set, and reports your costs | You want something small to read and trust: four helpers, one page of rules, and nothing that blocks your session |
 | [claude-model-router](https://github.com/Manuele-T/claude-model-router) | Picks one of three ways to run each task, and publishes its test runs. Its checker shows which model did the work in your own sessions | You want helpers for edits, commands and review too, not one choice per task |
-| [Navigator](https://github.com/qf-studio/navigator) | Saves space a different way: it loads your project's docs only when they're needed | Your sessions fill up with big files and long command output, rather than docs |
+| [Navigator](https://github.com/qf-studio/navigator) | Saves space a different way: it sets up a docs folder in each project and loads those docs only when they're needed | Your sessions fill up with big files and long command output, rather than docs |
 
 Small jobs may not need any of these: handing work over has a cost of its own.
 
-<sub>From each project's README and code, read on 2026-12-13. Something out of date?
+<sub>From each project's README and code, read on 2026-12-13. We ran frugal and Navigator once each,
+and only read claude-model-router. Something out of date?
 [Open an issue](https://github.com/Strong-Force-Analytics/architect-crew/issues).</sub>
 
 ## Update or remove

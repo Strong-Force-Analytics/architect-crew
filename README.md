@@ -24,18 +24,22 @@ a session's budget. The helpers read a lot and hand back a little.
 
 ### The whole session, with and without the plugin
 
-We ran the same read-only jobs in Claude Code with and without architect-crew 0.4.0, and counted
-everything: the main session and the helpers.
+We ran the same jobs in Claude Code with and without architect-crew 0.4.0, and counted everything:
+the main session and the helpers. The first three only read; the last one changes code.
 
 | Job | Without | With | Difference | Right answers |
 |---|---|---|---|---|
 | Large: find the mistakes in two long docs by checking them against the code | $1.72 | $1.06 | 39% less | 19 of 20 without, 20 of 20 with |
 | Medium: list every setting and API call in 42 code files | $0.81 | $0.60 | 26% less | all 31 settings in every run |
 | Tiny: one small question | $0.12 | $0.17 | 5 cents more | right in every run |
+| Small code change: a feature, a bug fix and a rename in 4 files, with tests | $0.92 | $0.76 | no saving to claim, see below | 15 of 15 hidden checks in every run |
 
 Average of two runs each, December 2026, one JavaScript repo, Opus 5.5 with Haiku 5.5 helpers, at
-public list prices. We planted 10 mistakes in the docs for the large job, so 20 over two runs. It's
-a small test: we haven't measured writing code, running tests or long sessions yet.
+public list prices. We planted 10 mistakes in the docs for the large job, so 20 over two runs.
+
+In the small code change, Opus did the work itself and no helper ran in either run. So the lower cost
+there isn't the helpers' doing, and we don't count it as a saving. Scout is the only helper these
+tests used. It's a small test: we haven't measured bigger code changes or long sessions yet.
 
 ### The helpers' work on its own
 

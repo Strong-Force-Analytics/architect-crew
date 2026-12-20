@@ -72,6 +72,9 @@ Have builder rename getUser to fetchUser everywhere, then show me the diff.
 Have reviewer check this branch for defects.
 ```
 
+To work without the helpers, say so in your message, for example "work without helpers". To turn
+them off for good, uninstall the plugin (see [Update or remove](#update-or-remove)).
+
 A few tips:
 
 - **Hand over decisions, not problems.** "Rename X to Y in these files" works; "fix the login

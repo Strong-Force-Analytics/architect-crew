@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- One frame of the README demo. The frame number is the URL hash (0 to 40). -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1000px;height:600px;background:#f5f5f5;padding:22px;font-family:"Segoe UI",system-ui,sans-serif}
+.w{height:100%;background:#1d1f27;border-radius:14px;padding:20px 28px;color:#d9dbe3;font:17px/1.5 Consolas,monospace;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;margin-bottom:14px;align-items:center;color:#8b90a0;font-size:14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3b3f4d}
+.bar span{margin-left:8px}
+.u{color:#fff}.o{color:#eb6c36}.d{color:#8b90a0}.g{color:#7fc98f}
+.box{border:1.5px solid #5a6072;border-radius:10px;padding:10px 16px;margin:12px 0}
+table{border-collapse:collapse;margin-top:4px;font-size:16px}
+td{padding:1px 34px 1px 0}
+.f{margin-top:auto;color:#8b90a0;font-size:14px;border-top:1px solid #333744;padding-top:10px}
+.cur{background:#eb6c36;display:inline-block;width:9px;height:18px;vertical-align:-3px}
+</style>
+<div class="w">
+  <div class="bar"><i></i><i></i><i></i><span>Claude Code with architect-crew, in the Express repo</span></div>
+  <div id="c"></div>
+  <div class="f">Replay of a real session, sped up. It took 1 min 18 s and cost $0.23 in all, at list prices.</div>
+</div>
+<script>
+const f = +location.hash.slice(1);
+const P = 'Which HTTP headers does Express itself read or set in lib/? List each one with the file and line.';
+const T = 16, N = 14;
+let h = '<div class="u">&gt; ' + P.slice(0, Math.min(P.length, Math.ceil(P.length * f / T))) + (f < T ? '<span class="cur"></span>' : '') + '</div>';
+if (f > T) h += '<div style="margin-top:12px"><span class="o">Opus</span> &nbsp;I\'ll send a scout to sweep lib/ for this.</div>';
+if (f > T + 1) {
+  const k = Math.min(N, f - T - 1), done = f > T + 1 + N;
+  h += '<div class="box"><b>scout</b> <span class="d">on Haiku, reading lib/</span><br>' +
+    (done ? '<span class="g">done</span> after 14 searches and reads' : k + (k > 1 ? ' searches and reads' : ' search') + ' <span class="cur"></span>') + '</div>';
+}
+const rows = [['X-Powered-By', 'lib/application.js:161'], ['Host', 'lib/request.js:423'], ['X-Requested-With', 'lib/request.js:509'],
+  ['ETag', 'lib/response.js:163, 191'], ['Set-Cookie', 'lib/response.js:778'], ['Location', 'lib/response.js:798, 839']];
+const s = f - (T + 2 + N);
+if (s > 0) h += '<div><span class="o">Opus</span> &nbsp;I checked a sample of the line numbers myself.</div>';
+if (s > 1) h += '<table>' + rows.slice(0, s - 1).map(r => '<tr><td class="u">' + r[0] + '</td><td class="d">' + r[1] + '</td></tr>').join('') + '</table>';
+if (s > rows.length + 1) h += '<div class="d" style="margin-top:4px">… and the rest of the list</div>';
+document.getElementById('c').innerHTML = h;
+</script>

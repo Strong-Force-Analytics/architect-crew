@@ -4,6 +4,22 @@ A Claude Code plugin that makes big reading jobs cheaper. Your main session on O
 thinking: planning, decisions and review. Reading, running and simple edits go to cheaper
 helper models that send back only what matters.
 
+<p align="center">
+  <img src="docs/img/demo.gif" alt="Replay of a real session, sped up. Asked which HTTP headers Express reads or sets, Opus sends a scout on Haiku to read the code. Scout finishes after 14 searches and reads, Opus checks a sample of the line numbers, and lists each header with its file and line. It took 1 minute 18 seconds and cost 23 cents at list prices" width="820">
+</p>
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add Strong-Force-Analytics/claude-plugins
+/plugin install architect-crew@sfa-plugins
+/reload-plugins
+```
+
+Nothing else to set up. Use Opus as your main model (`/model opus`), then work as usual.
+
 ## How it works
 
 <p align="center">
@@ -51,18 +67,6 @@ From 1,515 helper tasks across 167 sessions in two projects, August 2026. The 68
 helpers' work with what the same work would have used on Opus. It isn't a before-and-after test of
 whole sessions; the table above is. Budget is counted in Opus-equivalent units from public list
 prices, not dollars.
-
-## Install
-
-In Claude Code:
-
-```text
-/plugin marketplace add Strong-Force-Analytics/claude-plugins
-/plugin install architect-crew@sfa-plugins
-/reload-plugins
-```
-
-Nothing else to set up. Use Opus as your main model (`/model opus`), then work as usual.
 
 ## Use it
 

@@ -3,6 +3,17 @@
 Bump `version` in `.claude-plugin/plugin.json` for every change users should receive;
 Claude Code only updates a plugin when its version changes.
 
+## 0.4.0
+
+- `rules/session-shape.md`: says that installing the plugin is the user's standing request for
+  helpers, and that reading three or more files, or one over ~10 KB, to answer a question is a
+  scout dispatch. Claude Code tells the model to start agents only when the user asks, so the rules
+  loaded but the helpers often weren't used: 0 in 4 of 4 test runs with 0.3.0, and 3 to 5 in every
+  large and medium run with this version. Marked inline as a team addition.
+- To work without helpers, say so in your message.
+- README: whole-session test results, what the 68% compares, and a comparison with other ways to
+  route work to cheaper models.
+
 ## 0.3.0
 
 - `rules/session-shape.md` replaced with Brett Ragozzine's original "Session shape -

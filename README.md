@@ -10,7 +10,8 @@ helper models that send back only what matters.
 
 ## Install
 
-In Claude Code:
+On Windows, install [Git for Windows](https://git-scm.com/download/win) first: the start-up rules
+need it. Then, in Claude Code:
 
 ```text
 /plugin marketplace add Strong-Force-Analytics/claude-plugins
@@ -18,7 +19,13 @@ In Claude Code:
 /reload-plugins
 ```
 
+The install command opens a menu: choose **Install for you (user scope)**. If you leave the menu
+without choosing, nothing is installed, and no error shows.
+
 Nothing else to set up. Use Opus as your main model (`/model opus`), then work as usual.
+
+To check that it works, ask: `Have runner run git --version`. Runner should come back with your
+Git version.
 
 ## How it works
 
@@ -51,7 +58,9 @@ the main session and the helpers. The first three only read; the last one change
 | Small code change: a feature, a bug fix and a rename in 4 files, with tests | $0.92 | $0.76 | no saving to claim, see below | 15 of 15 hidden checks in every run |
 
 Average of two runs each, December 2026, one JavaScript repo, Opus 5.5 with Haiku 5.5 helpers, at
-public list prices. We planted 10 mistakes in the docs for the large job, so 20 over two runs.
+public list prices. We planted 10 mistakes in the docs for the large job, so 20 over two runs. The
+helpers ask for "haiku" and "sonnet", so the exact version depends on your Claude Code and your
+account: one teammate's runner used Haiku 4.5.
 
 In the small code change, Opus did the work itself and no helper ran in either run. So the lower cost
 there isn't the helpers' doing, and we don't count it as a saving. Scout is the only helper these
@@ -110,13 +119,21 @@ and only read claude-model-router. Something out of date?
 
 ## Update or remove
 
+To update, run these in a terminal, then start a new Claude Code session. Updating the list alone
+doesn't update a plugin you already have:
+
 ```text
-/plugin marketplace update
+claude plugin marketplace update sfa-plugins
+claude plugin update architect-crew@sfa-plugins
+```
+
+To remove it, in Claude Code:
+
+```text
 /plugin uninstall architect-crew@sfa-plugins
 ```
 
-If the helpers don't show up, run `/reload-plugins` or start a new session. On Windows the
-start-up rules need [Git for Windows](https://git-scm.com/download/win).
+If the helpers don't show up, run `/reload-plugins` or start a new session.
 
 ## Credits
 
